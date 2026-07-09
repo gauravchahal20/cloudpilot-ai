@@ -1,0 +1,26 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cloudpilot-backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend:/app
+    network_mode: "host"
+
+  monitoring-agent:
+    build:
+      context: ./monitoring-agent
+      dockerfile: Dockerfile
+    container_name: cloudpilot-agent
+    restart: unless-stopped
+    depends_on:
+      - backend
+    env_file:
+      - ./monitoring-agent/.env
+    volumes:
+      - ./monitoring-agent:/agent
+    network_mode: "host"
