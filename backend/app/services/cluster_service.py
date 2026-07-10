@@ -33,3 +33,12 @@ def get_clusters(
         .filter(Cluster.organization_id == organization_id)
         .all()
     )
+
+
+def delete_cluster(db: Session, cluster_id: int):
+    cluster = db.query(Cluster).filter(Cluster.id == cluster_id).first()
+    if cluster:
+        db.delete(cluster)
+        db.commit()
+        return True
+    return False

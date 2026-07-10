@@ -11,6 +11,7 @@ from app.schemas.organization import (
 from app.services.organization_service import (
     create_organization,
     get_organizations,
+    delete_organization,
 )
 
 router = APIRouter(
@@ -48,4 +49,24 @@ def list_orgs(
         db=db,
         owner_id=current_user.id,
     )
+
+
+@router.delete("/{organization_id}")
+def delete_org(
+    organization_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    success = delete_organization(
+        db=db,
+        owner_id=current_user.id,
+        organization_id=organization_id,
+    )
+    if not success:
+        raise HTTPException(
+            status_code=404,
+            detail="Organization not found or you are not the owner",
+        )
+    return {"status": "deleted"}
+
 

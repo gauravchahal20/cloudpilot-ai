@@ -1,0 +1,6 @@
+/* Custom Glassmorphism styles for SaaS header navbar */
+.glass-header {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(2, 6, 23, 0.4);
+}

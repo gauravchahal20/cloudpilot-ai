@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import get_current_user
@@ -8,6 +8,7 @@ from app.schemas.cluster import ClusterCreate, ClusterResponse
 from app.services.cluster_service import (
     create_cluster,
     get_clusters,
+    delete_cluster,
 )
 
 router = APIRouter(
@@ -47,3 +48,21 @@ def list_clusters(
         db=db,
         organization_id=organization_id,
     )
+
+
+@router.delete("/{cluster_id}")
+def delete_cluster_route(
+    cluster_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    success = delete_cluster(
+        db=db,
+        cluster_id=cluster_id,
+    )
+    if not success:
+        raise HTTPException(
+            status_code=404,
+            detail="Cluster not found",
+        )
+    return {"status": "deleted"}

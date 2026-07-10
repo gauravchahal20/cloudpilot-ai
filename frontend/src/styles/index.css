@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "./sidebar.css";
+@import "./navbar.css";
+@import "./dashboard.css";
 
 html,
 body,
@@ -9,3 +12,4 @@ body,
     height:100%;
     font-family:Inter,system-ui,sans-serif;
 }
+

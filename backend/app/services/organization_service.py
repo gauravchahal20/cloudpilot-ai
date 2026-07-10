@@ -40,3 +40,19 @@ def get_organizations(db: Session, owner_id: int):
         .filter(Organization.owner_id == owner_id)
         .all()
     )
+
+
+def delete_organization(db: Session, owner_id: int, organization_id: int):
+    org = (
+        db.query(Organization)
+        .filter(
+            Organization.id == organization_id,
+            Organization.owner_id == owner_id,
+        )
+        .first()
+    )
+    if org:
+        db.delete(org)
+        db.commit()
+        return True
+    return False
